@@ -2,6 +2,26 @@
 
 Demo dùng `AVPlayer` phát MP4 có hình và âm thanh từ iPhone, hỗ trợ chọn màn hình xe bằng AirPlay video. Hai presentation iPhone và CarPlay dùng chung `AppDependencies.shared`, Repository, Service, Playback Manager và hàng đợi.
 
+## AirPlay trên iPhone — không cần quyền CarPlay
+
+Chọn scheme **AirPlay (iPhone)** để cài và test video/AirPlay trước khi Apple cấp quyền CarPlay.
+
+- Run / Analyze / Test dùng **AirPlayDebug**; Profile / Archive dùng **AirPlayRelease**.
+- Hai configuration này dùng file entitlement rỗng `Configuration/AirPlay.entitlements` và `Configuration/AirPlay-Info.plist`, chỉ đăng ký Scene iPhone.
+- App có tên **CarPlayExp AirPlay**, Bundle ID **com.test.app.new.app.airplay**, để cài song song với bản CarPlay. Có thể đổi Bundle ID trong cả hai configuration AirPlay nếu Team yêu cầu.
+- Automatic Signing, kế thừa Team hiện tại. Vẫn cần signing thông thường cho iPhone, nhưng không yêu cầu quyền CarPlay Audio/Video.
+- Deployment target hiện tại: **iOS 26.2**.
+
+### Cài và test
+
+1. Chọn scheme **AirPlay (iPhone)** trong Xcode.
+2. Chọn iPhone thật làm destination. Tại Signing & Capabilities chọn đúng Team cho configuration **AirPlayDebug**; bật Developer Mode trên iPhone nếu được yêu cầu.
+3. Run, mở **CarPlayExp AirPlay**, chọn một video.
+4. Chạm biểu tượng AirPlay trên màn hình phát, chọn màn hình xe hỗ trợ AirPlay video hoặc đích video khác để kiểm tra truyền hình ảnh.
+5. Khi dùng CarPlay Simulator kết nối iPhone thật, cần bản Simulator hỗ trợ AirPlay Video và cấu hình cho phép video. Cửa sổ External Displays của iOS Simulator không thay thế môi trường này. Chưa xác nhận đích video xe/Simulator trên phần cứng thực tế.
+
+App AirPlay không xuất hiện như app native trong CarPlay Home Screen. Luồng danh mục trên màn hình xe vẫn thuộc scheme **CarPlayExp** (audio) hoặc **CarPlay Video (iOS 27)** (native video), với entitlement tương ứng.
+
 ## CarPlay video native — iOS 27
 
 Đã thêm scheme **CarPlay Video (iOS 27)**, build configuration **CarPlayVideo**. Mở Xcode project và chọn scheme này để build phần native. Scheme **CarPlayExp** tiếp tục dùng audio templates trên SDK cũ.

@@ -24,6 +24,11 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section {
+                    #if AIRPLAY_DEMO
+                    Label("Sẵn sàng phát video qua AirPlay", systemImage: "airplay.video")
+                    Text("Chọn video, mở nút AirPlay rồi chọn màn hình xe hỗ trợ video khi đỗ.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    #else
                     Label(carPlayStatus.isConnected ? "CarPlay đã kết nối" : "Sẵn sàng kết nối CarPlay",
                           systemImage: carPlayStatus.isConnected ? "car.fill" : "cable.connector")
                         .foregroundStyle(carPlayStatus.isConnected ? .green : .secondary)
@@ -40,6 +45,7 @@ struct ContentView: View {
                          ? "Chọn nội dung trên màn hình xe để xem video khi đỗ. iPhone và CarPlay dùng chung trình phát và danh sách phát."
                          : "Chọn nội dung ở đây hoặc trên màn hình xe. Hai giao diện dùng chung video và trình phát. Để xem trên xe khi đỗ, mở video rồi chọn màn hình xe trong AirPlay.")
                         .font(.subheadline).foregroundStyle(.secondary)
+                    #endif
                 }
                 ForEach(dependencies.repository.categories) { category in
                     Section(category.title) {
